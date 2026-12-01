@@ -503,4 +503,48 @@ s[0:9:2]
 
 updation how it works if give updatetaipn and start the slicing from 0 and it end to 9 and updaton is 2 it work like 0+2=2'2=2=4,4+2=6,6+2=8
 
+
+access the characters in even index 
+ access the characters in odd index 
+n="python is easy "
+n[::2]
+'pto ses '
+n[1::2]
+'yhni ay'
+  
+
+n
+'python is easy '
+s
+'hello everyone'
+t
+"thursday you'll have holiday"
+s[-10:-15:-1]
+'olleh'
+n=[-1:-5:-1]
+SyntaxError: invalid syntax
+n[-1:-5:-1]
+' ysa'
+n[-1:-6:-1]
+' ysae'
+n[-6:-8:-1]
+' s'
+n[-7:-9:-1]
+'si'
+n[-10::-1]
+'nohtyp'
+t
+"thursday you'll have holiday"
+t[-1:-8:-1]
+'yadiloh'
+t[-9:-14:-1]
+'evah '
+[-14:-21:-1]
+SyntaxError: invalid syntax
+t[-14:-21:-1]
+"ll'uoy "
+[-21::-1]
+SyntaxError: invalid syntax
+t[-21::-1]
+'yadsruht'
  we are going  to
