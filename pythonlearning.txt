@@ -1,0 +1,506 @@
+1.keywords
+
+these are the universal standards words which are predefined by developers to preform some specific task
+
+there are total 35 key  words in python
+
+out off 35 key words we have 3 special keywords
+those are true false and none
+why they are specials
+1. we can assign them as value to a variable
+2. these keywords starts from uppercase characters
+
+syntax
+ import keyword
+keyword.kwlist
+
+2.variables
+
+it is container which is used to store the address of the value
+
+syntax
+ variable = value
+ 
+                                 memory allocation
+
+  variable space     value space
+       a              0x11
+        0x11          55
+
+-id function
+ it will return the address of a value
+syntax
+ id(var/value)
+it  save the value first then its save the variable
+ we can identify the value by using variable
+
+when u store a value in same variable it overwrite old address with new address means the same  variable show the new value with difference address
+ 
+when u save the same value in different variables its show the same addressor its save that both value at same address
+
+ 
+                           MVC = multiple variables creation
+it is a process of creating multiple variables in single instruction /line
+
+syntax
+
+var1,var2...var_n=val1,val2___ val_n
+
+variable-space            valuespace
+a                           0x11
+0x11                          15
+b                           0x12
+0x12                          30
+c                         0x13
+0x13                       45
+
+2.ex m,n,m=22,33,44
+
+variable-space            valuespace
+m                          0x11
+0x11                          22
+b                           0x12
+0x12                          33
+                            44
+its overwrite the old address with new one
+
+m,n,q=10,20,10
+  variable-space            valuespace
+m                          0x11
+0x11                          10
+n                          0x12
+ 
+0x12                       20
+q
+0x11
+
+
+for mvc the number of variables must be equal of values
+ex a,b,c=1,2,3 (this ok)
+ a,b,c,d=1,2,3 (this is not ok)this show error
+a,b,c=1,2,3,4(this is not ok) this show error
+
+
+
+                                       identifiers
+ 
+it is the name given to the variable, function, class, object, method.......
+ there isa 5 rule of identifiers
+
+rule no.1 it should not be keyword
+keywords has some specific task that's why we cant use as identifiers
+
+rule no 2  identifier should not start with a number
+ex 2a =10
+a=10/2
+a=5
+it will create a confusion
+
+rule no.3
+ it should not contain any wide space
+it should not contain any wide space in between and at the start
+
+rule no.4
+it should not contain any special character except underscore(_)
+
+rule no.5
+ we can pass n numbers of characters in identifiers but as per industrial standards we should not accessed 79 characters
+
+
+                                          data types
+
+it is going to specify the type of the data
+ 
+
+datatypes
+
+1 single-value dt / individual dt
+.integer
+.float
+. complex
+. Boolean
+
+2  multi-value dt/ collection dt
+.string
+.list
+.tuple
+.set
+.dictionary
+
+ 
+                                             single-value dt
+
+
+    integer
+
+it is real numbers without decimal point
+
+syntax
+ var=value
+ex a=79
+output
+79
+type function
+type(type/var)
+it will return the type of the data type
+ex type(b)
+ot<class'int>
+
+.default value
+ it is an initial value and they are internally equal to false
+
+.Non-default value -
+non default is alwas ture
+
+the values except default values they are internally equal to true
+
+
+bool function
+syntax:
+bool(var/value)
+
+it is used to check whether the value is default or not
+if value is default it will written false
+if value is not default it will written true
+
+
+float
+ it is a real number with decimal point.
+syntax
+var=value
+f=6.9
+variable_space              value_space
+ f                            0x1
+0x11                           6.9
+
+default values is 0.0
+h=0.0
+bool(h)
+ot false
+bool(h)
+ot false
+
+
+complex
+ 
+syntax
+ it is a combination of real and imaginary value
+ex
+var = a+bj
+ a real part  b is real part j is the imaginary part
+ex
+c=2+4j
+type(C)
+<class 'complex')
+variable_space              value_space
+ c                            0x1
+0x11                           2+4j
+it will not except any other character as imaginary term except j
+ 
+default value oj
+ 
+
+Boolean
+
+
+it consist of only two values
+true and false
+
+it is act an resultant  for the question
+ex
+7>3
+ot true
+8>88
+ot false
+ex t=true
+ot true
+f= false
+ot false
+
+variable_space              value_space
+ t                            0x12
+0x12                         true
+
+
+multivalued  datatype /collection
+
+mvdt
+in this it is going to store multiple values in single variables
+
+String
+
+syntax:(str)
+var = 'value1 value2.....val_n' single quote f='happy father's day' when we are writing this kind of things so it will create confusion so avoid this there is option of double coat
+ 
+var = "value1 value2.....val_n" double quote
+
+
+var = '''value1 value2.....val_n''' triple coat = by using triple coat we can directly go to the next line without closing a  triple quote
+d='''Hello this is python class
+today is Saturday
+our class timing is 8.30'''
+ 
+it is the collection of directors in closed between either ' ' ," ",'" '"
+
+characters can be alphabets numbers special characters as well as alpha numeric values
+ex s='hello'
+variable_space              value_space
+ s                           0x12
+0x12                        |h |e |l |l |o|
+ex
+f="happy father's day"
+
+variable_space              value_space
+ f                           0x12
+0x12                        |h |a |p |p |y |  |f |t | h| e |r | '| s|  | d | a | y|
+
+default value of string is empty value
+ex
+st=''
+
+in built functions of string
+len()
+isupper()
+islower()
+isdigit()
+isalpha()
+lower()
+upper()
+split()
+replace()
+swapcase()
+capitalize()
+title()
+ord()
+chr()
+count()
+
+1 len()
+
+ it will return the length of the collection
+ syntax
+            len(var/value)
+ ex st="hello"
+len(st)
+ot=5
+
+2.isupper()
+         it will return true if the given value is in uppercase
+
+syntax : var.isupper()
+'B'.isupper()
+out true
+ a='B'
+a.isupper
+true
+
+
+
+
+3.islower()
+
+it will return true if given value is in lowercase
+'b'.islower()
+out true
+ a='b'
+a.islower
+true
+
+
+
+
+
+4.isdigit ()
+
+it will return  true if the given value is digit
+syntax var.isdigit()
+ex
+s='7'
+s.isdigit()
+ot true
+'7'.isdigit
+ot true
+
+5.isalpha()
+it will return  true if a string contains only alphabetic characters (A–Z or a–z).
+ syntax
+syntax var.isalpha()
+
+a='vishuuu'
+a.isalpha()
+True
+a='vishuuu7'
+a.isalpha()
+False
+
+
+
+6.lower()
+  it is used to convert all the alphabets present in string into lower case
+ syntax  var.lower()
+
+ex
+st= 'heLLO'
+ot hello
+
+7.upper()
+
+it is used to convert all the alphabets present in string into upper case
+
+syntax
+var.upper
+ex
+s='upper'
+s.upper()
+ot UPPER
+
+
+
+
+8.split()
+it is splits the string based on wide space and store it into list.
+
+
+syntax var.split()
+
+ex
+v='Hi i am vishwaprasad'
+v.split()
+['Hi', 'i', 'am', 'vishwaprasad']
+ex.
+h='Hello everyone how are you'
+h.split('o')
+['Hell', ' every', 'ne h', 'w are y', 'u']
+
+9.replace()
+
+ it is used to replace the any specific old character into new character
+
+syntax:
+        var.replace('old_char',new_char)
+ex h='Hello everyone how are you'
+h.split('o')
+['Hell', ' every', 'ne h', 'w are y', 'u']
+h='Hello everyone how are you'
+h.replace('e','a')
+'Hallo avaryona how ara you'
+h.replace('e','*')
+'H*llo *v*ryon* how ar* you'
+h.replace('you','no')
+'Hello everyone how are no'
+ 
+
+10.swapcase()
+
+syntax
+var.swapcase()
+ it will used to convert upper case character into lower case and lower case character into upper case
+
+ex st='Hi EvEroYon'
+st.swapcase()
+'hI eVeROyON'
+
+
+
+11.capitalize ()
+
+it will convert only first letter of string into upper case
+syntax var.capitalize()
+ex v='bro how are u'
+v.capitalize()
+'Bro how are u'
+
+12.title()
+
+it will convert first character of each word in string in to upper case
+syntax var.title()
+ v='bro how are u'
+v.title()
+'Bro How Are U'
+ 
+
+13.ord()
+
+ it is used to get the ascii  value of any character(ASCII stands for American Standard Code for Information Interchange.)
+
+A-Z=65 TO 90
+a-z=97 to 122
+0-9=48 to 57
+syntax ord('chr')
+ord('z')
+122
+ord('0')
+48
+ord('@')
+64
+ord('*')
+42
+ord('~')
+126
+
+14.chr()
+ it is used to get character present  particular ASCII value.
+syntax
+chr(ASCII Value)
+ex
+  chr(33)
+'!'
+chr(77)
+'M'
+chr(99)
+'c'
+chr(55)
+'7'
+
+15.count()
+it will return the count of the occurrence of any specific character present in the string
+syntax var.count('char')
+
+st='hi everyone'
+st.count('e')
+3
+
+indexing :
+it is used to access the particular value from the collection
+
+syntax: var[index]
+s='hello everyone'
+s='hello everyone'
+s
+'hello everyone'
+s[-2]
+'n'
+s[9]
+'r'
+
+
+s            0X11
+          0 1  2  3 4 5 6 7 8 9 10 11 12 13
+0X11      h|e |l |l|o| |e|v|e|r|y |o| n| e|
+        -14 -13........
+ex2
+ st='python is easy to learn'
+st='python is easy to learn'
+st[10]
+'e'
+st[-5]
+'l'
+
+ slicing :- it is use to access multiple values/group of values from the collection
+
+syntax:-
+var[starting value:ending value -/+1 :up]
+t="thursday you'll have holiday"
+s[0:9:1]
+'hello eve'
+t[0:9:1]
+'thursday '
+t[0:9:2]
+'tusa '
+s='h e l l o e v e r y o n e'
+s[0:9:2]
+'hello'
+
+updation how it works if give updatetaipn and start the slicing from 0 and it end to 9 and updaton is 2 it work like 0+2=2'2=2=4,4+2=6,6+2=8
+
+ 
