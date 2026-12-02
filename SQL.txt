@@ -1,0 +1,197 @@
+                                 *  SQL * structural query langauge 
+Data : Data is raw fact which is used to describe the properties of an object
+
+SQL : IT IS langauge which is used to communicate with the database.
+
+properties are also known as attributes and objects are also known as entity
+ ex.  take one person
+  persons   name :- romeo 
+    -       age :-22
+    -       gendr:- M
+    -       height :- 5.5 
+ so the things  name,age,gender, height is propertis and other are data like romeo,22,m,5.5
+
+ database:- it is place/medium to store a data in systmatically manner and orgnized manner
+
+ in our database we are performing the opratioms it called CURD operations 
+ c=create
+ r=read
+ u=update
+ d=delete
+
+
+ DBMS
+
+ it is software wich is used to maintain and manage the database 
+ 
+ security  and authorization are the two main fetures provided by the DBMS software
+
+ if we are useing DBMS software to maintain a database the data will be store in the file format
+
+ query langauge is used to communicate with the database if we are useing DBMS to maintain the database
+
+
+ Rdbms
+Relational database managment systme
+
+it is type of DBMS software which used to maintain and manage the database
+
+security and authorization are two main features provided by Rdbms
+
+if we are useing Rdbms software to maintain the database the data will be store in tabel  format 
+
+SQL is used to communicate with the database if we are useing Rdbms to maintain and manage the data
+ 
+ 
+ -                    * overview of SQL statment*
+
+ 1 DDL = Data definition langauge
+2 DML = data manipulation lang 
+3 TCL= transaction contrlo lang
+4 DCL = data control lang
+5 DQL = data query lang
+    
+-                                            *DQL*
+
+IT is used to retrive or fetch the data from the database
+
+-select
+-projection 
+- selection
+- joins
+
+-select = it is used to retrive and fetch the data from the table and data
+-projection = it used to fetch the data from the table by selecting  only the column is known as projection
+-selection = it is used retrive and fetch the Data from table bye slecting the column and also rows is known as
+ selection
+
+-joins= it is process of retrive or fetch the data from the multiple table simultaneously is known as projection
+
+We are going to learn select in the projection so that's 
+
+-                              *projection*
+
+it is process of retriveand fetch the data from table selecting the only column
+
+syntax:-
+         select * /column_name/expression/ALIS
+         from table_name
+          
+          two clause we are going to use 1 select 2 from
+
+
+from clause will starts the execution
+ in from class we can pass a table_name as an argument
+ 
+ The job of from clause is to go to the database  and Search for the table and put the table under execution
+after the execution of from class select clause will execute 
+
+in select clause we can pass */column_name/expression as an argument
+the job of select clause to go to the table which is under execution and displayed column mentioned 
+
+
+set pages 100 lines 100  // it wil set tabel in proper manage
+
+
+  
+  ex
+emp 
+
+empno.  ename   sal  dept
+
+1       A      1000  10
+2       b      2000  20
+3       C      3000  30
+4       D      4000  10
+5       E      5000  20
+
+1
+select * 
+from emp;      //// this command is used to display the whole table
+
+2 write a query to display the name of the employe 
+select ename 
+from emp;    ////  this command is used to display the employe name from the employe table
+
+3 waqtd salary and ename employes  
+select ename,dept
+from emp;
+
+  ename    dept
+
+    A        10
+    b        20
+    C        30
+    D        10
+    E        20
+  
+4 waqtd salary of the employes
+
+select sal 
+from  emp;
+result 
+
+            sal
+
+            1000
+            2000
+            3000 
+            4000
+            5000
+   
+ -                             *DISTINCT*
+    it is used to remove the duplicated or repeted val from the result table 
+     always we are use DISTINCT as a first argument 
+
+     waqtd depratment no. of employe wihout repetaion 
+
+     select DISTINCT dept 
+     from emp ;
+      
+      result
+
+      dept
+
+      10
+      20
+      30
+
+
+ //                                        *EXPRESSION*
+ 
+ a statment which give the result is known as EXPRESSION
+
+ a statment consist of 2 arguments one is oprator and another one is operands 
+
+ ex  5 + 2 = 7   so + is operator and 5 and 2 is  operator 7 is reasult 
+   
+   ex waqtd to display annual salary of the employe 
+
+   select sal*12
+   from emp;
+    result 
+             sal
+
+            12000
+            24000
+            36000 
+            48000
+            60000
+   
+    waqtd 6 monts salary of the employe
+
+    select sal*6
+    from emp;
+
+             sal
+
+            6000
+            12000
+            18000 
+            24000
+            30000
+    imp note Along with the star* we can not able to pass any other column_name or EXPRESSION inside the select clause
+     and if we want to write it we need to write it like 
+
+     set.*,EXPRESSION
+     from table_name
