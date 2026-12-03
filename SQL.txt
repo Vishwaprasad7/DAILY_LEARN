@@ -75,10 +75,11 @@ it is process of retriveand fetch the data from table selecting the only column
 
 syntax:-
          select * /column_name/expression/ALIS
-         from table_name
+         from table_name ; 
           
           two clause we are going to use 1 select 2 from
 
+          ; we use this to end query 
 
 from clause will starts the execution
  in from class we can pass a table_name as an argument
@@ -190,8 +191,117 @@ result
             18000 
             24000
             30000
-    imp note Along with the star* we can not able to pass any other column_name or EXPRESSION inside the select clause
+    imp note
+     Along with the star* we can not able to pass any other column_name or EXPRESSION inside the select clause
      and if we want to write it we need to write it like 
 
      set.*,EXPRESSION
      from table_name
+     ex 
+     
+SQL> select emp.*, sal*12+2000 "anual_sal"
+  2  from emp;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO  anual_sal
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20      11600
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30      21200
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30      17000
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20      37700
+   
+
+ -                                         *Alias*
+
+ Alias is the alternate name given to the column
+
+ we can use Alias name with or without useing 'as'
+
+by 3 ways we can give Alias name
+ 1  annualsal   
+ 2  annual_sal
+ 3 " annual sal "
+  ex
+  waqtd 6 months of sal
+  
+SQL> select sal*6 6monthsal
+  2  from emp;
+select sal*6 6monthsal 
+its show error bequase we cant start it from number uf we want to then we need to put than in double quote
+
+SQL> select sal*6 as "6_month_sal"
+  2  from emp;
+
+6_month_sal
+-----------
+       4800
+       9600
+       7500
+      17850
+       7500
+
+       we can also write is as 
+       select sal*6  six_month_sal
+       from emp; 
+
+       
+SQL>  select sal*6  six_month_sal
+  2         from emp;
+
+SIX_MONTH_SAL
+-------------
+         4800
+         9600
+
+         we can write is as also write it like 
+         select sal*6 "six_month_sal"
+         from emp ;
+
+         
+SQL> select sal*6 "six_month_sal"
+  2           from emp ;
+
+six_month_sal
+-------------
+         4800
+         9600
+         7500
+        17850s
+
+-                                                   *Selection*
+it is process where we can retrive or the fetch the data from the table by slecting both column and rows
+is known as selection
+
+syntax
+      select column_name/EXPRESSION
+      from table_name
+      where < filter condition > ;
+      
+      the order of execution 
+      1 FROM clause
+      2 where clause
+      3 select clause
+        
+        where clause is used to filter the records
+       where clause execute after the execution of from clause
+        where clause execute row by row 
+        we can pass condition inside the where clause
+        if we want we can pass a multiple condition with the help of logical operator
+
+        ex 
+        waqtd name and deptno from employe table who are working in DEPTNO 10
+        
+SQL> select ename,deptno
+  2  from emp
+  3  where deptno=10
+  4  ;
+
+ENAME          DEPTNO
+---------- ----------
+CLARK              10
+KING               10  
+MILLER             10
+
+so in this it will check the emp table from the FROM clause and after that it check the where  
+clause and  it put the all column and perticular rows as per our condition and after that it will go
+the next clause which is select  clause which going do execute the ename and employes deptno which 10  just like 
+we see in the example 
