@@ -547,4 +547,4 @@ t[-14:-21:-1]
 SyntaxError: invalid syntax
 t[-21::-1]
 'yadsruht'
- we are going  to
+  
