@@ -41,8 +41,65 @@ security and authorization are two main features provided by Rdbms
 if we are useing Rdbms software to maintain the database the data will be store in tabel  format 
 
 SQL is used to communicate with the database if we are useing Rdbms to maintain and manage the data
+  
+  Relational model 
+
+    this  theory was proposed by a data scientist called E.F CODD
+  any DBMS which folllows the Relational model will become Rdbms
+
+    TABLE :-  it is combination of column as well as rows it known as table
+    the table consist of 3 parts column,rows,cell 
+
+    column:-  vertical portion of the table is known as a column  
  
+    ROWS:- the horizantal portion of table is known as row / ROWS are also known as records,tuple
+
+      TUPLE :-  intersection of column and ROWS is known as cell in which we store the data
+      
+      The smallest unit of the table is known as cell
+
+      RULES OF DBMS
+       1 data enter into the cell msut be single value
+       2 according to the E.F.CODD rule we can store the data in multiple table
+       - if we need a we can establsih the connection between the two table with the help of key attributes
+       3 in RDBMS we store the data in the form of table it includes meta data 
+        - meta data :- data inside the data or details about the data is known as meta data
+        -meta data are auto genrated
+        -meta data will be store inside the meta table
+        ex photo
+        so photo is also data but that photo also data or details like its name,size,time,date
+      4 the data can be validate into two steps 
+      - by assigning the data types
+      - by assigning constraints
+      NOTE:- data types are mandetory and the constraints are optional 
+       
+-                                              * DATA TYPES*
+ data types are used to store what kind of data or what type of data we are going store in 
+ perticular location
  
+ DATA TYPES 
+ -CHAR
+ -VARCHAR/VARCHAR2
+ -NUMBER 
+ -DATE 
+ -LARGE object WHICH CONTAIN 
+      -CHAR LARGE OBJECT 
+      -BINARY LARGE OBJECT
+
+  1 CHAR DATA TYPE 
+   the char data type can accept = 'A-Z','a-z','0-9','special characters' AND 'ALPHA_numeric
+
+  if it is char data type it should be written inside the single quote('  ')
+  when ever we are useing a char data type we should mention the size
+  the char data types follows fixed length memory allocation
+   the maximum size of char data type is 2000 char(2000)
+   syntax
+    char(size)
+      ex  char(7)
+ -                 1 2 3 4 5 6 7
+  -               |v|i|s|h|u| | |
+         so 1 to 5 is used memory and 6 to 7 is unused memory
+
  -                    * overview of SQL statment*
 
  1 DDL = Data definition langauge
