@@ -362,3 +362,54 @@ so in this it will check the emp table from the FROM clause and after that it ch
 clause and  it put the all column and perticular rows as per our condition and after that it will go
 the next clause which is select  clause which going do execute the ename and employes deptno which 10  just like 
 we see in the example 
+
+waqtd ENAME ,sal of the employees who are getting salary more than 2000
+select ename
+from emp 
+where sal>2000;
+result:-
+   
+ENAME             SAL
+---------- ----------
+JONES            2975
+BLAKE            2850
+CLARK            2450
+SCOTT            3000
+KING             5000
+FORD             3000
+
+-          NOTE :- SQL is not case sensitive langauge 
+
+waqtd name and JOB of the employees who are work as SALESMAN
+select ename 
+from emp
+where job='salesman';
+ result:-  
+  SQL> select ename ,JOB
+  2  from emp
+  3  where job='salesman';                 /// this  is wrong bequase in SQL values are case sensitive so 
+   
+no rows selected
+  select ename ,JOB
+  2  from emp
+  3  where job='SALESMAN';  
+  result:-  
+
+ENAME      JOB
+---------- ---------
+ALLEN      SALESMAN
+WARD       SALESMAN
+MARTIN     SALESMAN
+TURNER     SALESMAN
+
+waqtd name OF THE employees WHO ARE working IN depratment no 30
+
+ select ename,deptno
+ from emp
+ where DEPTNO=30;
+ it will give the correct answer but if you read the question in question they didnt ask us about to display the 
+ names of employees who are workingin deptno 30 so only write that
+
+select ename
+ from emp
+ where DEPTNO=30;
