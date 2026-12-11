@@ -628,6 +628,9 @@ l[3]="no one"
 l
 [33, True, 'hello', 'no one']
 
+c=['a',7,9,0,'fs']
+c
+['a', 77, 9, 0, 'fs']
 variable                   value
 
 c                           0x55 
@@ -840,7 +843,7 @@ in built functions of tuple
 2 index
  
                                                                           
-/////  set
+---------------------------------------------------------------------- set------------------------------------
 
 
  it collection of  homogenous ND HETROGENOUS elements enclosed between curly braces {}
@@ -876,7 +879,7 @@ s1
 s=set()
 type(s)
 <class 'set'>
-bool(s)
+bool(True)
 False
 
 in built function of set
@@ -943,6 +946,145 @@ s.difference(s1)
   var_1intersection(var_2)
 it will return only comman  elements from both the sets 
 
-add 
+
+                              -----------------------------------dictionary----------------------
+
  
  
+it is collection of key and value pair enclosed between curly braces {}  
+
+var={k1:v1,k2:v2,.....kn:vn} 
+
+NOTE :- 1st key should be the immutable value and value can be of any data type 
+
+-key must be unique 
+d={True: 11, 'phone': 'no', 5.3:False,(2,3):[2,3]}
+d
+{True: 11, 'phone': 'no', 5.3: False, (2, 3): [2, 3]}
+
+variable                   value
+
+d                           0x55 
+0x55                     TRUE | 11
+                         0X11 | 0X22
+                         5.3  | FALSE
+                         2.3  |2.3
+
+
+TO add new key value pair into dictionary
+
+syntax:
+       var[new_key]=new_value
+
+d
+{'a': 44, 'phone': 'no', 5.3: False}
+d['z']='abcd'
+d
+{'a': 44, 'phone': 'no', 5.3: False, 'z': 'abcd'}
+
+TO modify the existing key value pair .
+
+var[new_key]=new_value
+
+d
+{'a': 44, 'phone': 'no', 5.3: False, 'z': 'abcd'}
+d['z']='jay ho'
+d
+{'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
+
+IT DOES NOT SUPOORT INDEXING AND SLICEING 
+
+TO ACCESS THE VALUE 
+
+SYNTAX:
+        VAR[KEY
+d={'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
+
+d['phone']
+'no']
+ DICTIONARY IS MUTABLE DATA DTYPE 
+
+default value empty {}
+
+---in built functions of dictionary 
+
+var.keys()
+
+d.keys()
+dict_keys(['a', 'phone', 5.3, 'z'])
+
+it will return the key layer of the dictionary  
+start first
+
+ var.values()
+d.values()
+dict_values([44, 'no', False, 'jay ho'])
+ it wll return the value layer of the dictionary
+
+var.items 
+d.items()
+dict_items([('a', 44), ('phone', 'no'), (5.3, False), ('z', 'jay ho')])
+
+it will return all the key value pair in the from of tuple 
+
+var.get(key)
+d.get('z')
+'jay ho'
+
+it will return the value of the key 
+
+var.pop(key)
+d
+{'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
+
+d.pop('a')
+44
+d
+{'phone': 'no', 5.3: False, 'z': 'jay ho'}
+ it is used to remove specify key value pair 
+
+var.popitem()
+
+d={'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
+d.popitem()
+('z', 'jay ho')
+
+it is used to remove last key value pair from dictionary
+
+var.clear()
+ it will remove whole key value pairs from dictionary  
+
+d.clear()
+d
+{}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
