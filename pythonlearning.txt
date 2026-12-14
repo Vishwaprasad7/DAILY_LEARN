@@ -566,7 +566,7 @@ t[-21::-1]
 
 
  
-                                                          *LIST*
+----------------------------------------------------------------------*LIST*--------------------------------------------------------------------------------
 
 it is collection of homogenous and heterogenous elements enclosed between square  briquets[]
  
@@ -611,7 +611,7 @@ l[1:3:1]
 
 modification w.r.t indexing
  syntax 
- var [indexing]=new_value
+ var [indexing_num]=new_value
   
 ex
 l
@@ -816,7 +816,7 @@ l
 
 
 
-                                                     tuple 
+         ------------------------------------------------------tuple----------------------
  
 
 it is a collection of homogenous ND HETROGENOUS elements enclosed between parenthesis 
@@ -879,8 +879,8 @@ s1
 s=set()
 type(s)
 <class 'set'>
-bool(True)
-False
+bool(s)
+True
 
 in built function of set
 
@@ -947,7 +947,7 @@ s.difference(s1)
 it will return only comman  elements from both the sets 
 
 
-                              -----------------------------------dictionary----------------------
+                              -----------------dictionary----------------------
 
  
  
@@ -1060,25 +1060,241 @@ d
 
 
 
+----------------------------------------------------------Typecasting-------------------------------------
+
+
+
+Typecasting:-  it is process of changing the type of the data from one type to another.
+
+syntax:- destination_type(source_type)
+
+n=77
+type(n)
+<class 'int'>
+float(n)
+77.0
+type(n)
+<class 'int'>
+str(n)
+'77'
+
+complex(n)
+(77+0j)
+bool(n)
+True
+
+list(n)
+Traceback (most recent call last):
+  File "<pyshell#8>", line 1, in <module>
+    list(n)
+TypeError: 'int' object is not iterabled
+
+we cannot change type of single value data type  into collection  data type  
+
+v=(77,'vishu',99,88)
+list(v)
+[77, 'vishu', 99, 88]
+tuple(v)
+(77, 'vishu', 99, 88)
+
+set(v)
+{88, 99, 77, 'vishu'}
+
+#integer to other data type                                                             
+
+source_type              destination_type
+
+
+   int                    float(.0 added)
+                          complex(+0j added)
+                          bool
+                          str(pushed the data into single quote )     
+                            
+                          list
+                          tuple -directly we cannot typecat the svot
+                          set     into collection
+                          dict 
 
 
 
 
 
+#float to other data type
+
+source_type              destination_type
+
+
+   float                  int(.0 removed )
+                          complex(+0j added)
+                          bool
+                          str(pushed the data into single quote )
+ 
+                          list
+                          tuple -directly we cannot typecat the svot
+                          set     into collection
+                          dict:- IT store value in key and value pair
+
+
+#bool to other data type
+
+source_type              destination_type
+
+
+  boolean             int:- (0,1)
+                            float:- (0.0,1.0)
+                          complex:-(0j,1+0j)
+                          str:-(pushed the data into single quote )
+ 
+                          list
+                          tuple -directly we cannot typecat the svot
+                          set     into collection
+                          
+                         dict:- IT store value in key and value pair
 
 
 
 
+#complex to other data type
+
+source_type              destination_type
+
+
+   complex                 int:- just beqause of imaginary term
+                            float:- (0.0)
+                          bool
+                          str:-(pushed the data into single quote )
+ 
+                          list
+                          tuple -directly we cannot typecat the svot
+                          set     into collection
+ 
+                         dict:- IT store value in key and value pair
+
+
+
+string to other data type
+
+source_type              destination_type
+
+
+   string                 int:-
+                          float:- not turn
+                          bool:-
+                          complex:-
+
+                          list:- it will separate all the character and put 
+                                that in single quote and push it in square braces
+                          tuple -it will separate all the character and put 
+                                that in single quote and push it in parenthesis braces
+
+                          set     it will separate all the character and put 
+                                that in single quote and push it in curly braces
+
+ 
+                         dict:- IT store value in key and value pair
+
+
+
+list to other data type
+
+source_type              destination_type
+
+
+   list                   int:-
+                          float:- not turn
+                          bool:-
+                          complex:-
+
+                          string:- it will   push whole square braces in the 
+                                   double quote 
+                          tuple -it will  remove square push the data 
+                                   in parenthesis braces
+
+                          set     it will  remove square push the data 
+                                   in  curly braces
+
+ 
+                         dict:- IT store value in key and value pair if the values store in nested
+                                 type and values only contain 2 character or element then it will work only
+                                 n=[[99,80],('hi','by')]
+                                    dict(n)
+                                  {99: 80, 'hi': 'by'}
+
+
+
+tuple to other data type
+
+source_type              destination_type
+
+
+   tuple                   int:-
+                          float:- not turn
+                          bool:-
+                          complex:-
+
+                          string:- it will   push whole parenthesis braces
+                                    in the double quote
+                                    
+                          list -it will  remove parenthesis braces the data 
+                                   in  square push
+
+                          set     it will  remove parenthesis braces and add  the data 
+                                   in  curly braces
+
+ 
+                         dict:- IT store value in key and value pair if the values store in nested
+                                 type and values only contain 2 character or element then it will work only
+                                 n=[[99,80],('hi','by')]
+                                    dict(n)
+                                  {99: 80, 'hi': 'by'}
 
 
 
 
+to other data type
+
+source_type              destination_type
+
+
+   set                    int:-
+                          float:- not turn
+                          bool:-
+                          complex:-
+
+                          string:- it will   push whole curly braces
+                                    in the double quote
+                                    
+                          list -it will  remove curly braces
+                                       push the data  in  square bracws
+                                  
+
+                          tuple     it will  curly braces
+                                    push the data in  parenthesis
+                                  
+
+ 
+                         dict:- IT store value in key and value pair if the values store in nested
+                                 type and values only contain 2 character or element then it will work only
+                                 n=[[99,80],('hi','by')]
+                                    dict(n)
+                                  {99: 80, 'hi': 'by'}
 
 
 
+dictnoary 
 
 
-
+m={'l':99,9.0:99,'hi':66}
+m
+{'l': 99, 9.0: 99, 'hi': 66}
+str(m)
+"{'l': 99, 9.0: 99, 'hi': 66}"
+list(m)
+['l', 9.0, 'hi']
+set(m)
+{'hi', 9.0, 'l'}
+tuple(m)
+('l', 9.0, 'hi')
 
 
 
