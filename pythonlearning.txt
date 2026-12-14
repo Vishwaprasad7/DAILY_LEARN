@@ -128,11 +128,11 @@ datatypes
 .dictionary
 
  
-                                             single-value dt
+     -------------------------------------------------------------single-value dt-----------------------------------------------
 
 
-    integer
-
+       --------------------------------------------------------------integer----------------------------------------------------
+ 
 it is real numbers without decimal point
 
 syntax
@@ -164,9 +164,12 @@ if value is default it will written false
 if value is not default it will written true
 
 
-float
+------------------------------------------------------------------------float----------------------------------------------
+
+
  it is a real number with decimal point.
-syntax
+
+ syntax
 var=value
 f=6.9
 variable_space              value_space
@@ -181,8 +184,8 @@ bool(h)
 ot false
 
 
-complex
- 
+                 -----------------------------------------------------complex------------------------------------------
+  
 syntax
  it is a combination of real and imaginary value
 ex
@@ -200,7 +203,7 @@ it will not except any other character as imaginary term except j
 default value oj
  
 
-Boolean
+-------------------------------------------------------------------------Boolean-----------------------------------------
 
 
 it consist of only two values
@@ -228,6 +231,7 @@ mvdt
 in this it is going to store multiple values in single variables in from of collection
 
 -------------------------------------------------------------String---------------------------------------------------------------------------
+
  it is collection of characters in close between  ' '," ", ''' ''' .
 
 syntax:(str)
@@ -261,21 +265,21 @@ ex
 st=''
 
 in built functions of string
-len()
-isupper()
-islower()
-isdigit()
-isalpha()
-lower()
-upper()
-split()
-replace()
-swapcase()
-capitalize()
-title()
-ord()
-chr()
-count()
+1.len()
+2.isupper()
+3.islower()
+4.isdigit()
+5.isalpha()
+6.lower()
+7.upper()
+8.split()
+9.replace()
+10.swapcase()
+11.capitalize()
+12.title()
+13.ord()
+14.chr()
+15.count()
 
 1 len()
 
@@ -323,6 +327,7 @@ ot true
 '7'.isdigit
 ot true
 
+
 5.isalpha()
 
 it will return  true if a string contains only alphabetic characters (A–Z or a–z).
@@ -346,6 +351,7 @@ False
 ex
 st= 'heLLO'
 ot hello
+
 
 7.upper()
 
@@ -377,6 +383,8 @@ h='Hello everyone how are you'
 h.split('o')
 ['Hell', ' every', 'ne h', 'w are y', 'u']
 
+
+
 9.replace()
 
  it is used to replace the any specific old character into new character
@@ -395,6 +403,7 @@ h.replace('you','no')
 'Hello everyone how are no'
  
 
+
 10.swapcase()
 
 syntax
@@ -407,6 +416,7 @@ st.swapcase()
 
 
 
+
 11.capitalize ()
 
 it will convert only first letter of string into upper case
@@ -414,6 +424,8 @@ syntax var.capitalize()
 ex v='bro how are u'
 v.capitalize()
 'Bro how are u'
+
+
 
 12.title()
 
@@ -423,6 +435,7 @@ syntax var.title()
 v.title()
 'Bro How Are U'
  
+
 
 13.ord()
 
@@ -443,6 +456,8 @@ ord('*')
 ord('~')
 126
 
+
+
 14.chr()
 
  it is used to get character for present  particular ASCII value.
@@ -458,6 +473,8 @@ chr(99)
 chr(55)
 '7'
 
+
+
 15.count()
 
 it will return the count of the occurrence of any specific character present in the string
@@ -467,7 +484,7 @@ st='hi everyone'
 st.count('e')
 3
 
-indexing :
+------------------------------------------------------------indexing ------------------------------
 
 it is used to access the particular value from the collection
 it a process of accessing any particular/specific value from the collection 
@@ -495,7 +512,9 @@ st[10]
 st[-5]
 'l'
 
- slicing :- it is use to access multiple values/group of values from the collection
+--------------------------------------------------------------- slicing-------------------------------------------- 
+
+:- it is use to access multiple values/group of values from the collection
  it is process of extracting the group of characters from a string 
 default of ending is last value of collection
 default value of strating is 0
@@ -649,7 +668,7 @@ l[2]
 'hello'
 l[2][4]
 'o'
-
+ 
 ex
 
 l=['hello',True,22,[55,66,77]]
@@ -947,7 +966,7 @@ s.difference(s1)
 it will return only comman  elements from both the sets 
 
 
-                              -----------------dictionary----------------------
+                                        ----------------------dictionary----------------------
 
  
  
@@ -1010,40 +1029,40 @@ default value empty {}
 
 var.keys()
 
-d.keys()
+1 d.keys()
 dict_keys(['a', 'phone', 5.3, 'z'])
 
 it will return the key layer of the dictionary  
 start first
 
- var.values()
+ 2 var.values()
 d.values()
 dict_values([44, 'no', False, 'jay ho'])
  it wll return the value layer of the dictionary
 
-var.items 
+3 var.items 
 d.items()
 dict_items([('a', 44), ('phone', 'no'), (5.3, False), ('z', 'jay ho')])
 
 it will return all the key value pair in the from of tuple 
 
-var.get(key)
+4 var.get(key)
 d.get('z')
 'jay ho'
 
 it will return the value of the key 
 
-var.pop(key)
+5 var.pop(key)
 d
 {'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
 
-d.pop('a')
+6 d.pop('a')
 44
 d
 {'phone': 'no', 5.3: False, 'z': 'jay ho'}
  it is used to remove specify key value pair 
 
-var.popitem()
+7 var.popitem()
 
 d={'a': 44, 'phone': 'no', 5.3: False, 'z': 'jay ho'}
 d.popitem()
@@ -1051,10 +1070,10 @@ d.popitem()
 
 it is used to remove last key value pair from dictionary
 
-var.clear()
+8 var.clear()
  it will remove whole key value pairs from dictionary  
-
-d.clear()
+ 
+9 d.clear()
 d
 {}
 
