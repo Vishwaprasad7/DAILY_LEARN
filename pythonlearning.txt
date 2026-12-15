@@ -710,6 +710,13 @@ TypeError: 'str' object does not support item assignment
 
 in built functions of list 
 
+1.append() 
+2.pop(): 2.1 var.pop(index)
+ 3.insert()
+ 4.remove()
+ 5.extend()
+ :6.sort()
+ 7.reverse
 1.append()
 
 it is used to add the new element in the last of the list .
@@ -767,6 +774,7 @@ l
 
 
 
+ 
 
 
 4.remove()
@@ -820,7 +828,6 @@ descending
 k
 [1334, 782, 22, 22, 22, 11, 4, 4]
  
-
 
 7.reverse
 it reverse the list  
@@ -902,6 +909,14 @@ bool(s)
 True
 
 in built function of set
+1 add 
+2 pop()
+3 remove()
+4 union ()
+5 difference ()
+6. intersection()
+
+
 
 1 add 
   syntax var.add(value)
@@ -935,7 +950,7 @@ s1
 {99, 'hello', '@', (4-2j)}
 s1.remove(4-2j)
 s1
-{99, 'hello', '@'}
+{99, 'hello', '@'} 
 
 4 union ()
    syntax
@@ -1026,10 +1041,19 @@ d['phone']
 default value empty {}
 
 ---in built functions of dictionary 
+1.var.keys()
+2 var.values()
+3 var.items   
+4 var.get(key)
+5 var.pop(key)                                                                               
+6 d.pop('a')                                                                         
+7 var.popitem()
+8 var.clear()
+9 d.clear() 
 
-var.keys()
+1.var.keys()
 
-1 d.keys()
+ d.keys()
 dict_keys(['a', 'phone', 5.3, 'z'])
 
 it will return the key layer of the dictionary  
@@ -1047,9 +1071,11 @@ dict_items([('a', 44), ('phone', 'no'), (5.3, False), ('z', 'jay ho')])
 it will return all the key value pair in the from of tuple 
 
 4 var.get(key)
-d.get('z')
+d.get('z')                                                                   
 'jay ho'
-
+                                                                              
+     
+                                                                    
 it will return the value of the key 
 
 5 var.pop(key)
@@ -1270,7 +1296,7 @@ source_type              destination_type
 
 
 
-to other data type
+ set to other data type
 
 source_type              destination_type
 
@@ -1300,8 +1326,32 @@ source_type              destination_type
 
 
 
-dictnoary 
+dictionary to other data type
 
+
+
+
+
+
+d={'a':11,'b':22,'c':33,'d':4}
+tuple(d)
+('a', 'b', 'c', 'd')
+tuple(d.values())
+(11, 22, 33, 4)
+set(d)
+{'b', 'c', 'a', 'd'}
+set(d.values())
+{33, 11, 4, 22}
+list(d)
+['a', 'b', 'c', 'd']
+\
+list(d.values())
+[11, 22, 33, 4]
+
+if we want both
+
+set(d.items())
+{('c', 33), ('d', 4), ('a', 11), ('b', 22)}
 
 m={'l':99,9.0:99,'hi':66}
 m
@@ -1314,6 +1364,106 @@ set(m)
 {'hi', 9.0, 'l'}
 tuple(m)
 ('l', 9.0, 'hi')
+
+
+
+--------------------------------------------------------------------copy operation-------------------------------------------------------------------------
+
+
+it is process of copy the containt  of one variable to another variable
+
+when  we want modification in our data but we dont want to change the real data then we use copy operation
+
+1.normal copy
+
+2.shallow copy
+
+3.deep copy
+
+
+1.normal copy
+
+        it will copy the address of the data from one variable to another variable 
+
+syntax :- dest_var=source_val
+ l= d
+l
+{'a': 11, 'b': 22, 'c': 33, 'd': 4}
+d
+{'a': 11, 'b': 22, 'c': 33, 'd': 4}
+
+address
+id(l)
+1523864436672
+id(d)
+1523864436672
+
+
+if you perform operation on 1 variable it will affect the another one
+
+when we add or remove element the address of the elemnnts is same
+d
+{'a': 11, 'b': 22, 'c': 33, 'd': 4}
+l=[99,88,99,88]
+l.append('hi')
+l
+[99, 88, 99, 88, 'hi']
+id(l)
+1523864511104
+l.append('no')
+l
+[99, 88, 99, 88, 'hi', 'no']
+id(l)
+1523864511104  
+
+l.remove('no')
+l
+[99, 88, 99, 88, 'hi']
+id(l)
+1523864511104
+
+------------------------------------------------------------shallow copy--------------------------------------
+
+
+it will copy the value space off one variable to another variable
+
+syntax : dest_var=source_var.copy()
+
+z=l.copy()
+id(l)
+1523864511104
+z=l.copy()
+id(z)
+1523864556544
+l.append('ji')
+l
+[99, 88, 99, 88, 'hi', 'ji']
+z
+[99, 88, 99, 88, 'hi']
+l.remove(99)
+l
+[88, 99, 88, 'hi', 'ji']
+z
+[99, 88, 99, 88, 'hi']
+
+
+
+
+
+l
+['hi', False, [2, 3, 4], 77, 'kk']
+n
+['hi', True, [2, 3, 4], 9.9]
+
+
+l[-3][-2]=99
+l
+['hi', False, [2, 99, 4], 77, 'kk']
+z
+[99, 88, 99, 88, 'hi']
+n
+['hi', True, [2, 99, 4], 9.9]
+
 
 
 
