@@ -631,6 +631,7 @@ SELECT *
   WHERE DEPTNO IN (10,20,30) AND JOB NOT IN ('MANAGER') AND HIREDATE BETWEEN '01-JAN-1981'AND '18-DEC-1999';
 
 -------------------------NOT BETWEEN----------------------
+
 NOT BETWEEN OPERATOR IS SIMILAR TO THE BETWEEN OPERATOR INSTED OF SELECTED VALUE GATE REJECTED
 SYNTAX
  column_name/EXPRESSION BETWEEN 'START_RANGE' AND 'END_RANGE' ;
@@ -657,6 +658,132 @@ SYNTAX
  column_name/EXPRESSION IS NULL;
 
  WAQTD DETAILS WHOS COMMISION IS NULL
-  
+SELECT *
+FROM EMP
+WHERE COMM IS NULL;  
+
+  3  WHERE COMM IS NULL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+
+
+---------------------------------------------IS NOT OPRATOR-------------------------------------------------------------------------
+
+IS NOT OPERATOR IS SIMILIER TO IS OPERATOR INSTED OF SELECTED VALUE REJECTED 
+
+SYNTAX :- COLUMN_NAM/EXPRE  IS NOT NULL;
+ WAQTD DETAILS WHOS  IS GETTING COMMISION
   
 
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30 
+
+
+-----------------------------------------------------------LIKE OPRATOR--------------------------------------------------------------
+LIKE OPERATOR IS USED FOR PATTERN MATCHING
+ 
+SYNTAX:- CLOMUN_NAME /EXPRES LIKE 'PATTERN TO MATCH"
+
+WAQTD NAME OF THE EMPLOYEES WHOSE NAME START WITH A
+
+SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%';
+
+ENAME
+----------
+ALLEN
+ADAMS
+
+#NOTE:- WHEN EVER WE ARE USEING LIKE OPERATOR THEN WE SHOULD USE SPECIAL CHRACTERS (% AND _) 
+
+WAQTD NAME OF THE EMPLOYESS WHOS NAME END WITH S
+
+ SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%S';
+
+ENAME
+----------
+JONES
+ADAMS
+JAMES
+
+WAQD NAME OF THE EMPLOYESS WHOS NAME START WITH A BUT END WITH S
+
+SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%' AND ENAME LIKE '%S';
+
+ENAME
+----------
+ADAMS
+
+WAQTD NAME OF THE EMPLOYES EHOS NAME CONTAIN AA
+
+SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%';
+
+ENAME
+----------
+ALLEN
+WARD
+MARTIN
+BLAKE
+CLARK
+
+WAQTD NAME OF THE EMPLOYE WHOS NAME CONTAIN 2 A
+
+  
+SQL> SELECT ENAME FROM EMP
+  2  WHERE ENAME LIKE '%A%A%';
+
+ENAME      
+----------
+ADAMS 
+
+WAQTD WHOS NAME CONTAIN EAXCTLY 5 LETTERS
+
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_ _ _ _ _';
+ 
+ENAME
+----------
+SMITH
+ALLEN
+JONES
+BLAKE
+CLARK
+SCOTT
+ADAMS
+JAMES
+
+WAQTD NEAME OF EMPLOYEE  WHOS NAME SECOND LETTER CONTAIN A
+
+SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_A%';
+
+ENAME
+----------
+WARD
+MARTIN
+JAMES  
+
+
+----------------------------------------------NOT LIKE OPERATOR-----------------------------------------------------------
