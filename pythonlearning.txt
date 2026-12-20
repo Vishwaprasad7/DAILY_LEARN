@@ -1668,7 +1668,7 @@ power(**)
 
 it is used to perform exponential operation
 
-
+SYN	
 op1**n
 
 7**2
@@ -1697,15 +1697,18 @@ equal to equal(==)
 
 # it will always return the answer in Boolean fromat
 
-equal to equal(==)
+1.equal to equal(==)
 
 it will return True when both the operands are equal 
 
 op1==op2
 
+2.not equal to(!=)
+it will return True when both the operands are not equal
+op1!=op2
 
 3.greater than(>) 
-it will return true if op1 greater than op2
+it will return true if op1 IS greater than op2
 
 op1>op2
 when it comes to string it will check ASCCI values 
@@ -1715,21 +1718,315 @@ False
 'hi'>'hello'
 True
 'yes'>'no'
+ IN SET ITS SAY FALSE BEQUASE ITS UNOREDERD 
  
 
 
+4.smaller than(<)
+it will return true if op1 SMALLER than op2
+
+6<8
+True
+
+when it comes to string it will check ASCCI values 
+
+'HI'<'Z'
+True
+'Z'<'HI'
+False
+ 
+when its come to list its check the ASCCI VALUE OF FIRST LETTER IN LIST
+[6,2,3]<[9,6]
+True
+[77,2,3]<[9,6]
+False
+[10,2,3]<[9,6]
+False
+list
+[10,2,3]<[10,6]
+True
+tuple and set
+{2,5,6}<{1,1,1}
+False
+(1,2,3)<(1,1,1)
+False
+
+5.greater than equal to(>=)
+it will return true if op1 greater  than or equal op2
+
+when it comes to string it will check ASCCI values 
+
+
+2>=9
+False
+99>=2
+True
+2.5>=1.5
+True
+
+99>=True
+True
+99>=False
+True
+0>=True
+False
+
+(1-9j)>=(1-7j)
+Traceback (most recent call last):
+
+
+False
+(1,2,3)>=(1,1,1)
+True
+(1,99,77)>=(99,77,88)
+False
+
+string 
+'hi'>='bye'
+True
+'hi'>='z'
+False
+
+
+
+6.smaller than equal to(<=)
+
+when it comes to string it will check ASCCI values 
+
+it will return true if op1 smaller  than or equal op2
+{1,2,33}>={1,2,4}
+False
+{1,2,33}<={1,2,4}
+False
+(1,99,77)<=(99,77,88)
+True
+(1,2,3)<=(1,1,1)
+False
+'hi'<='z'
+True
+True
+0<=True
+SyntaxError: multiple statements found while compiling a single statement
+0<=True
+True
+99<=True
+False
+1>=True
+True
+
+
+
+------------------------------------------------------------------logical operator-------------------------------------------------------------
+
+
+1.logical AND
+2.LOGICAL OR
+3.LOGICAL NOT
+
+
+1.logical AND
+ IT WILL RETUREN TRUE IF BOTHE OPERANDS ARE TRUE
+ SYNTAX :- OP1 AND OP2
+
+#Note
+ if op1 is false
+result will be op1 
+
+if op1 is true then 
+result will be op2
+
+ex 
+6 and 9
+9
+0 and 9
+0
+88 and 99 and 77 and 70
+70
+ True and True
+
+True
+
+False and False
+
+False
+
+2.LOGICAL OR
+ it will return true if any operand  is  true 
+
+99 or 0
+99
+0 or 99
+99
+
+0 or False or 0 or 99
+99
+
+
+3.Logical not
+syntax :- 
+       not op
+ if the operand is true it will make it False, and 
+if the operand is  False it will make it True
+
+not True
+False
+not False
+True
+not 5
+False
+not 0
+True
+
+-------------------------------------------------------------------bitwise operator------------------------------------------------------------
+
+
+5.bitwise(&,|,~,<<,>>)
+
+.its work with binary numbers 
+.compulsory we use intger
+
+bin(num)its show binary from of number
+type of bitwise
+
+bitwise   and (&)
+bitwise or (|)
+bitwise not(~)
+bitwise xor(/\)
+bitwise left shift(<<)
+bitwise right shift(>>)
+
+bitwise   and (&)
+
+it will return true if the both operands are true 
+
+bitwise or (|)
+
+it will return true if the one of the operands is true 
+
+bitwise not(~)
+syntax
+ ~op1
+result -(op1+1)
+
+bitwise xor(/\)
+mandatory any one operand should be true then only it will return true 
+
+bitwise left shift(<<)
+ op<<n (n must be a integer)
+
+7 <<2
+28 it will shift the binary number 2 times and write zero at that time 
+
+bitwise right shift(>>)
+op>>n (n must be a integer)
+2>>1
+1
+32>>2
+8
+
+10>>2
+2
+ it will shift the binary number 2 times and write zero at that time and eliminate the binary num which go to right side
+
+
+------------------------------------------------------assignment operator---------------------------------------------------------------
+
+4.assignmeant(=)
+
+it used to assign values with a variable
+
+a=2
+a
+2
+
+
+a=a+1         a+=1
+a              a
+4              3
 
 
 
 
+a-=1
+a
+3
+a*=2
+a
+6
+a
 
 
 
+----------------------------------------------------------------------membership operators-----------------------------------------------
+
+membership operators (in, not in)
+
+membership operator it is used to check whether the value is present in the collection or not 
+
+1.in
+2.not in   
+
+1.in 
+
+it will return true if the value is present in the collection 
+
+syntax 
+      val in collection 
 
 
+'h' in 'hello'
+
+True
+
+9 in [8,44,22,99,66]
+False 
 
 
+9 in [8,44,22,99,66,9]
+True
 
+'hi' in'helloi'
+False
+'hi' in 'hielloi'
+True
+
+[12] in [11,[12]]
+True
+'Hi' in 'hi'
+False
+ 
+2.not in
+
+it will return true if value is not present in the collection
+
+value not in collection
+
+---------------------------------------------------------------------identity---------------------------------------------------------------------
+
+7.identity(is,is not)
+
+it is used to identify weather both the operand are pointing to the same memory address or not
+
+1.is 
+it will written true if the both the operands are pointing to the same memory address 
+
+syntax op1 is op2  
+
+a
+22
+b
+22
+a is b
+True
+id(a)
+140732301518408
+id(b)
+140732301518408
+
+2.is not 
+it will written true if the both the operands are pointing to the different memory address 
+
+syntax op1 is not op2 
 
 
 
