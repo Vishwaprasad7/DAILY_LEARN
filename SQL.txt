@@ -100,6 +100,201 @@ SQL is used to communicate with the database if we are useing Rdbms to maintain 
   -               |v|i|s|h|u| | |
          so 1 to 5 is used memory and 6 to 7 is unused memory
 
+
+2.VARCHAR Datatype :- VARCHAR datatype can accept 'A' to 'Z', 'a' to 'z', '0' to '9', 'special characters' and 'alphanumeric'.
+
+• If it is the VARCHAR datatype, it must be written inside single quotes.
+• Whenever we are using the VARCHAR datatype, we should mention the size.
+• VARCHAR datatype follows variable-length memory allocation.
+• The maximum size of the VARCHAR datatype is 2000 characters.
+VARCHAR :- 'A-Z', 'a-z', '0-9', 'special char', 'alphanumeric'.
+Syntax :- VARCHAR(size)
+Ex :- VARCHAR(7)
+
+Diagram 1 :- VARCHAR(7)
+
+V	I	J	A	Y		
+1
+	2	3	4	5		
+
+1 to 5  -> used memory
+Last 2  -> unused memory
+Diagram 2 :- VARCHAR(2000)
+
+V	(remaining 1999 boxes)
+1
+	1999
+
+1    -> used memory
+1999 -> unused memory
+
+# VARCHAR2 Data type :- (8)
+
+• It is the updation of VARCHAR datatype.
+• Whenever we are using a VARCHAR datatype, it will be automatically converted into VARCHAR2 datatype.
+• The maximum size of VARCHAR2 datatype is 4000 characters.
+
+* Diff betn VARCHAR and VARCHAR2
+
+VARCHAR                                          | VARCHAR2
+-------------------------------------------------|----------------------------------------------------------
+• VARCHAR has fixed length memory allocation.    | • VARCHAR2 has variable length memory allocation.
+• Syntax :- VARCHAR.                             | • Syntax :- VARCHAR2.
+• There is memory wastage.                       | • There is no memory wastage. It goes back to memory.
+• Maximum size :- 2000.                          | • Maximum size :- 4000.
+• It is used in columns wher...                  |
+
+
+
+Date :- Datatype
+
+• It is used to store the date in a particular format, and the format is Oracle.
+• Syntax :- Date
+• Format :- 'DD-MON-YYYY' or 'DD-MON-YY'
+Ex :- '14-FEB-2027' or '14-FEB-27'
+
+6# Number Datatype :-
+It is used to store the numerical values.
+Syntax :-
+Number (precision [, scale])
+• precision :- It is used to store the total significant digits (integer and decimal digits combined).
+• The range of precision is 1 to 38.
+• scale :- It is used to store the decimal values (digits after the decimal point).
+• The range of scale is -84 to 127.
+• The default value of scale is zero, 0.
+Ex :-
+Number (precision [, scale])
+Ex :- Number (5, 3) = 99.999
+p > s
+
+
+
+p (Precision): Total significant digits (1 to 38)
+s (Scale):     Digits right of decimal (-84 to 127)
+
+1. NUMBER(6, 5)   = 4.57899            [p > s]  6 total digits; 5 after decimal, 1 before.
+2. NUMBER(5)      = 64997              [p only] Scale defaults to 0 (integer up to 5 digits).
+3. NUMBER(5, 5)   = .99999             [p = s]  All 5 significant digits after decimal.
+4. NUMBER(3, 5)   = .00999             [p < s]  s - p = 2 leading zeros, then up to 3 digits.
+5. NUMBER(38,127) = 0.(89 zeros)1      [p < s]  1e-90; 127 - 38 = 89 leading zeros, up to 38 digits.
+
+# Large Objects (LOB)
+Definition : Stores a huge amount of unstructured data (character text or binary files).
+Types      : * Character Large Object (CLOB)
+             * Binary Large Object (BLOB)
+
+* Character Large Object (CLOB)
+Definition : Stores huge character data up to 4 GB (classic limit; modern Oracle supports
+             up to (4 GB - 1) * DB_BLOCK_SIZE, i.e., 8 TB to 128 TB depending on block size).
+Syntax     : CLOB (Character Large Object)
+Example    : CREATE TABLE documents (doc_id NUMBER(5), doc_body CLOB);
+
+
+BLOB Data Type & SQL Constraints
+
+
+1. BLOB (Binary Large Object)
+
+• Definition: Used to store raw binary data (up to 4 GB in Oracle SQL).
+• Syntax: BLOB
+• Examples: Photos, videos, audio files, documents.
+
+2. Constraints
+
+Constraints are rules given to table columns to validate data and keep it accurate.
+
+List of Constraints
+
+• UNIQUE
+• NOT NULL
+• CHECK
+• PRIMARY KEY
+• FOREIGN KEY
+• DEFAULT
+
+Definitions
+
+1. UNIQUE: A constraint that does not accept duplicate (repeated) values. Usually allows NULL values.
+2. NOT NULL: A constraint that does not accept NULL (empty/missing) values.
+3. CHECK: A constraint that allows only values matching a given condition (example: age >= 18).
+4. PRIMARY KEY: A constraint that uniquely identifies each row in a table (NOT NULL + UNIQUE). Only one is allowed per table.
+5. FOREIGN KEY: A constraint that links a column in one table to a PRIMARY KEY (or UNIQUE key) in another table.
+6. DEFAULT: A constraint that sets an automatic fallback value when no value is given during an insert.
+
+Quick Summary — SQL Constraints
+1. UNIQUE
+	• Allows NULL: Yes (Oracle allows multiple NULLs)
+	• Allows Duplicates: No
+	• Purpose: Blocks repeated values
+2. NOT NULL
+	• Allows NULL: No
+	• Allows Duplicates: Yes
+	• Purpose: Requires a value
+3. CHECK
+	• Allows NULL: Yes (unless NOT NULL is also added)
+	• Allows Duplicates: Yes
+	• Purpose: Checks a condition
+4. PRIMARY KEY
+	• Allows NULL: No
+	• Allows Duplicates: No
+	• Purpose: Uniquely identifies each row
+5. FOREIGN KEY
+	• Allows NULL: Yes (unless NOT NULL is also added)
+	• Allows Duplicates: Yes
+	• Purpose: Links two tables
+6. DEFAULT
+	• Allows NULL: Yes (unless NOT NULL is also added)
+	• Allows Duplicates: Yes
+	• Purpose: Gives a default value when no value is inserted
+
+
+If the column once to be a forigen key It is mandatory to be a primary key in It's own tables.
+If the column once to become foreign key it is mandatory to be a primary key on it's own table
+Forgn key is present in a child table but it is belong to a parents table
+Default :- It is a constants which is used assing the default value to be column.
+
+
+
+LEGEND:
+PK = Primary Key
+FK = Foreign Key
+NN = Not Null
+UN = Unique
+
+================================================================================
+TABLE 1: Dept (PARENT)
+================================================================================
+Constraint | PK          |             |
+Column     | DEPTNO      | DNAME       | LOC
+Datatype   | NUMBER(3)   | VARCHAR(20) | VARCHAR(20)
+-----------+-------------+-------------+------------
+           | 10          | D1          | L1
+           | 20          | D2          | L2
+           | 30          | D3          | L3
+
+================================================================================
+TABLE 2: Cus (PARENT)
+================================================================================
+Constraint | PK          |             |
+Column     | CID         | CNAME       | CADD
+-----------+-------------+-------------+------------
+           | 11          | C1          | A1
+           | 12          | C2          | A2
+           | 13          | C3          | A3
+
+================================================================================
+TABLE 3: Emp (CHILD)
+================================================================================
+Constraint | PK, NN, UN  | NN          |           | NN, UN, CHECK(LENGTH(PHNO)=10) | FK (-> Dept) | FK (-> Cus)
+Column     | EMPNO       | ENAME       | SAL       | PHNO                           | DEPTNO       | CID
+Datatype   | VARCHAR(20) | VARCHAR(20) | NUMBER(7) | NUMBER(10)                     | NUMBER(3)    |
+-----------+-------------+-------------+-----------+--------------------------------+--------------+------------
+           | 1           | Mahesh      | 55        | 1234567890                     | 10           | 11
+           | 2           | Sakshi      | 1400      | 1234567891                     | 20           | 12
+           | 3           | SHUBHAM     | NULL      | 1234567892                     | 20           | 13
+           | 4           | Kranti      | 2000      | 1234567893                     | 30           | 12
+           | 7           | ANSH        | 50000     | 1234567894                     | 30           | 11
+
  -                    * overview of SQL statment*
 
  1 DDL = Data definition langauge
@@ -787,3 +982,268 @@ JAMES
 
 
 ----------------------------------------------NOT LIKE OPERATOR-----------------------------------------------------------
+
+not like operator is similar to like operator instead of select value get rejected 
+
+WAQTD NEAME OF EMPLOYEE  WHOS NAME does not start with  A
+SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME NOT LIKE 'A%';
+
+ENAME
+----------
+SMITH
+WARD
+JONES
+MARTIN
+BLAKE
+CLARK
+SCOTT
+KING
+
+
+------------------------------------------------------------25QUESTIONS---------------------------
+
+-----------------------------------------------------------------FUNCTIONS-------------------------------------------------------- 
+
+FUNCTION ARE THE BLOCK OF THE CODE OR LIST OF THE INSTRUCTION WHICH IS USED TO PERFORM SOME SPECIFIC TASK 
+
+
+                                                            FUNCTIONS
+                                                                |
+                                                                |
+                                                                |
+                                                               / \
+                                      ------------------------/   \ -----------------------
+                                      |                                                   |
+                               USER DEFINE FUNCTION                                IN BUILD FUCNTIONS          
+                                                                                          |    
+                                                                       -------------------|-----------------                   
+                                                                       |                                    | 
+                                                             SINGLE ROW FUNCTION                     MULTI ROW FUNCTION
+                                                           
+                                                          INPUT------>------->OUTPUT                  INPUT------>----| 
+                                                          IINPUT------>------->OUTPU                  INPUT------>----|
+                                                          INPUT------>------->OUTPUT                  INPUT------>----|>>>>>>>>>> OUTPUT  
+                                                          INPUT------>------->OUTPUT                  INPUT------>----|
+                                                          INPUT------>------->OUTPUT                  INPUT------>----|
+                                                          __________________________                _______________________
+                                                           NO. INPUT=NO.OUTPUT                      NO.INPUT = ONE OUTPUT
+
+
+
+NOTE:- MULTI ROW FUNCTION ASLO CALLED AGGRIGATEFUNCTION AND GROUP FUNCTION
+
+----------------------------------------------------------*SINGLE ROW FUNCTION*-----------------------------------------
+
+IF WE PASS THE 	ONE INPUT TO THE SINGLE ROW FUNCTION FINALLY WE GATE ONE OUTPUT 
+
+IF WE PASS THE MULTIPLE INPUTS TO THE SINGLE ROW FUNCTION WE GATE THE MULTIPLE OUT PUTS
+
+NUMBER OF INPUTS = NUMBER OF OUTPUTS
+
+SINGLE ROW FUNCTION EXCECUTE ROW BY ROW
+
+
+
+--------------------------------------------------------MULTI ROW FUNCTION----------------------------------------
+
+(M.R.F=MULTI ROW FUNCTION)
+
+IF WE PASS THE 1 INPUT TO THE M.R.F FINALLY WE GATE ONE OUTPUT
+
+IF WE PASS THE MULTIPLE INPUTS TO THE M.R.F WE GATE ONE OUTPUT
+
+NO.OF INPUT= ONE OUTPUT
+
+MULTI ROW FUNCTION EXECUTE GROUP BY GROUP
+
+-------------------------------------------------LIST OF MULTI ROW FUNCTION-------------------------------
+
+1.MAX():- IT IS USED TO OBTAIN MAXIMUM VALUE PRESENT IN COLUMN 
+
+2.MIN():- IT IS USED TO OBTAIN MINIMUM VALUE PRESENT IN COLUMN 
+
+3.SUM():- IT IS USED TO OBTAIN TOTAL VALUE PRESENT IN COLUMN 
+
+4.AVG():- IT IS USED TO OBTAIN AVRAGE VALUE PRESENT IN COLUMN 
+
+5.COUNT():- IT IS USED TO OBTAIN VALUE NUMBER OF VALUES PRNESENT IN COLUMN 
+
+#NOTE:- 
+1. M.R.F CANNOT ACCEPT NULL 
+2.ALONG WITH M.R.F WE CAN NOT ABLE TO PASS ANY OTHER COLUMN NAME INSIDE THE SELECT CLAUSE 
+3.IN WHERE CLAUSE WE CAN NOT ABLE TO PASS M.R.F
+4.CPUNT IS ONLY M.R.F WHICH CAN ACCEPT (*) AS ARGUMENT 
+
+
+WAQTD MAXIMUM SAL OF EMPLOYE 
+
+SELECT MAX(SAL)
+  2  FROM EMP;
+
+  MAX(SAL)
+----------
+      5000
+
+
+WAQTD MINMUM SAL OF EMP
+
+
+SQL> SELECT MIN(SAL)
+  2  FROM EMP;
+
+  MIN(SAL)
+----------
+       800
+
+WAQTD TOTAL SAL OF EMP
+
+SQL> SELECT SUM(SAL)
+  2  FROM EMP;
+
+  SUM(SAL)
+----------
+     29025
+
+WAQTD AVRAGE SAL OF EMP
+
+SELECT AVG(SAL)
+  2  FROM EMP;
+
+  AVG(SAL)
+----------
+2073.21429
+
+
+WAQTD TOTAL SAL OF EMPLOYES WHO ARE WORKING IN DEPTNO 10
+ SELECT SUM(SAL)
+  2  FROM EMP
+  3  WHERE DEPTNO=10;
+
+  SUM(SAL)
+----------
+      8750
+
+WAQTD NUMBER OF EMPLOYESS ARE WORKING IN DEPTNO
+ SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE DEPTNO=10
+  4  ;
+
+  COUNT(*)
+----------
+         3
+
+----------------------------------------------------------20 QOESTIONS----------------------------
+
+
+--------------------------------------------------------GROUP BY CLAUSE--------------------------------
+
+
+1.GROUP BY CLAUSE IS USED TO GROUP RECORDS
+2.GROUP BY CLAUSE EXECUTE AFTER THE FROM CLAUSE IF THE WHERE CLAUSE DOES NOT EXIST
+3.GROUP BY CLAUSE EXECUTE ROW BY ROW
+4.WE CAN PASS A COLOUMN NAME OR EXPRESSION INSIDE THE GROUP BY CLAUSE 
+5.AFTER THE EXCUTION OF GROUP BY CLAUSE WE WILL BE  GATING THE GROUP
+6.ANY CLAUSE EXECUTE AFTER THE GROUP BY CLAUSE WILL EXECUTES GROUP BY GROUP
+
+SYNTAX : 
+
+SELECT GROUP_FUN/GROUP_BY_EXPRESSION
+FROM TABLE_NAME
+[WHERE<FILTER CONDITION>]
+GROUP BY COLUMN_NAME/EXPRE;
+
+ORDER OF EXECUTION
+
+FROM TABLE_NAME 
+[WHERE<FILTER CONDITION>] (ROW BY ROW)
+GROUP BY COLUMN_NAME/EXPRE; (ROW BY ROW)
+SELECT GROUP_FUN/GROUP_BY_EXPRESSION (GROUP BY GROUP)
+
+
+
+
+EMPNO     ENAME      SAL     DEPTNO
+1          A        1000     10
+2          B        2000     20
+3          C        3000     10
+4          D        4000     20
+5          E        5000     30
+6          F        6000     10
+
+                 
+          10    
+_____________________                                                                                   
+|1  |  A |  1000 |10|
+|3  |  C |  3000 |10|                                                             
+|6  |  F |  6000 |10|
+|___|____|_______|__|
+
+
+          20
+_____________________          
+|2  |  b |  2000 |10|
+|   |    |       |  | 
+|4  |  d |  4000 |10|                                                             
+|___|____|_______|__|
+
+     
+         30
+___________________
+|5 | e | 6000 | 10|
+|__|___|______|___|
+
+
+select count(*),deptno
+from emp;
+[where]
+
+GROUP BY DEPTNO;
+
+RESULT
+COUNT(*) DEPTNO
+3          10
+2          20
+1          30
+
+
+WAQTD NUMBER OF EMPLOYEE WHO ARE WORKING IN EACH JOB
+
+
+SQL> SELECT COUNT(*) ,JOB
+  2  FROM EMP
+  3  GROUP BY JOB;
+
+  COUNT(*) JOB
+---------- ---------
+         4 CLERK
+         4 SALESMAN
+         3 MANAGER
+         2 ANALYST
+         1 PRESIDENT
+
+WAQTD NUMBER OF EMPLOYEES ALNOG WITH TOTAL SALRAY IF THE EMPLOYES ARE GETTING SALARY MORE THAN 2000 IN EACH DEPT
+SELECT COUNT(*),SUM(SAL),DEPTNO
+FROM EMP
+WHERE SAL>2000
+GROUP BY DEPTNO;
+
+
+
+  COUNT(*)   SUM(SAL)     DEPTNO
+---------- ---------- ----------
+         3       8975         20
+         1       2850         30
+         2       7450         10
+
+
+
+
+
+
+
+
+
+
