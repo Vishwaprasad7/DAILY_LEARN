@@ -2200,13 +2200,15 @@ syntax
 if   condition:
    |     |
  <-->   tsb
+the space between if and condition is called tsb
+   and if condition is false then it ignore the true condition
 
-|________________________________|
-| if condition------>false       |
-|   |                 |          |  
-|   |                 |          | 
-| tsb              ignore tsb    |
-|________________________________|
+
+ if condition------>false       
+   |                 |            
+   |                 |           
+ tsb              ignore tsb    
+
 
 # write a program to check number is even
 a=int(input("enter the number")) 
