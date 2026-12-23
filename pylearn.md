@@ -2198,16 +2198,10 @@ simple if
 syntax
 
 if   condition:
-   |     |
- <-->   tsb
+   
+  
 the space between if and condition is called tsb
-   and if condition is false then it ignore the true condition
-
-
- if condition------>false       
-   |                 |            
-   |                 |           
- tsb              ignore tsb    
+and if condition is false then it ignore the true condition
 
 
 # write a program to check number is even
