@@ -27,9 +27,11 @@ syntax
  
 #                                memory allocation
 
+```text
   variable space     value space
        a              0x11
         0x11          55
+```
 
 -id function
  it will return the address of a value
@@ -52,6 +54,7 @@ syntax
 
 var1,var2...var_n=val1,val2___ val_n
 
+```text
 variable-space            valuespace
 a                           0x11
 0x11                          15
@@ -59,18 +62,22 @@ b                           0x12
 0x12                          30
 c                         0x13
 0x13                       45
+```
 
 2.ex m,n,m=22,33,44
 
+```text
 variable-space            valuespace
 m                          0x11
 0x11                          22
 b                           0x12
 0x12                          33
                             44
+```
 its overwrite the old address with new one
 
 m,n,q=10,20,10
+```text
   variable-space            valuespace
 m                          0x11
 0x11                          10
@@ -79,6 +86,7 @@ n                          0x12
 0x12                       20
 q
 0x11
+```
 
 
 for mvc the number of variables must be equal of values
@@ -180,14 +188,17 @@ var=value
 f=6.9
 -
 -
-|variable_space     |         value_space
-| f                 |           0x1
-| 0x11              |             6.9
+```text
+|variable_space |        value_space  |
+|_______________|_____________________|           
+|   f           |              0x1    |
+| 0x11          |             6.9     |
+```
 
 default values is 0.0
 h=0.0
 bool(h)
-ot false
+o/t false
 bool(h)
 ot false
 
@@ -202,10 +213,12 @@ var = a+bj
 ex
 c=2+4j
 type(C)
-<class 'complex')
+class 'complex'
+```text
 variable_space              value_space
  c                            0x1
 0x11                           2+4j
+```
 it will not except any other character as imaginary term except j
  
 default value oj
@@ -228,9 +241,12 @@ ot true
 f= false
 ot false
 
-variable_space              value_space
- t                            0x12
-0x12                         true
+
+```text
+|variable_space      |       value_space
+|    t               |             0x12
+|   0x12             |            true
+```
 
 
 #                                                    multivalued  datatype /collection
@@ -258,15 +274,19 @@ it is the collection of directors in closed between either ' ' ," ",'" '"
 
 characters can be alphabets numbers special characters as well as alpha numeric values
 ex s='hello'
+```text
 variable_space              value_space
  s                           0x12
 0x12                        |h |e |l |l |o|
+```
 ex
 f="happy father's day"
 
+```text
 variable_space              value_space
  f                           0x12
 0x12                        |h |a |p |p |y |  |f |t | h| e |r | '| s|  | d | a | y|
+```
 
 default value of string is empty qouets value
 ex
@@ -1473,18 +1493,22 @@ n
 ex
 lst=[True,'hi',33,3.4,7-2j]
 
+```text
 variable_space                                      value_space
 
   lst                                                 |True|0x11|33|3.4|7-2j|
 0x55
+```
 
 ex
 t=[33,42,4.6,(8-2),True]
 
+```text
 variable_space                                      value_space
 
   t                                                 |33||42|4.6|8-2j|True|
 0x55
+```
 
 t=[33,42,4.6,(8-2),True]
 z=t.copy()
@@ -1502,6 +1526,7 @@ z
 ex
 
 a=[3.4,66,True,[2,33,444],(2,3j),'hi']
+```text
 variable_space                                      value_space
 
   a                                                 |3.4||66|True|0x33|2-3j|0x11|
@@ -1509,6 +1534,7 @@ variable_space                                      value_space
                                                        0x33                0x11
  
                                                     |2|33|444|           |h|i|
+```
 
 a[-2]=False
 a
@@ -1548,6 +1574,7 @@ syntax
 ex
  lst=[22,True,'hi',3.4,2-3j,[1,2,3]]
 
+```text
 variable_space                                      value_space
 
                                                        0x55
@@ -1556,6 +1583,7 @@ variable_space                                      value_space
                                                        0x33                0x11
  
                                                     |1|2|3|               |h|i|
+```
 
 
 
