@@ -178,9 +178,9 @@ if value is not default it will written true
  syntax
 var=value
 f=6.9
-variable_space              value_space
- f                            0x1
-0x11                           6.9
+|variable_space     |         value_space
+| f                 |           0x1
+| 0x11              |             6.9
 
 default values is 0.0
 h=0.0
