@@ -2201,12 +2201,12 @@ if   condition:
    |     |
  <-->   tsb
 
-
-if condition------>false
-   |                 |
-   |                 | 
-  tsb              ignore tsb
-
+|________________________________|
+| if condition------>false       |
+|   |                 |          |  
+|   |                 |          | 
+| tsb              ignore tsb    |
+|________________________________|
 
 # write a program to check number is even
 a=int(input("enter the number")) 
